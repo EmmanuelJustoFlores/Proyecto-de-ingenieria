@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 8 - Bitácora Mecatrónica</title>
+    <style>
+        /* --- Estilo Gótico / Grimorio Oscuro --- */
+        body {
+            background-color: #0b080d;
+            color: #d1c7d6;
+            font-family: "Georgia", "Times New Roman", serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            background-image: radial-gradient(circle at 50% 30%, #17101a 0%, #0b080d 80%);
+            background-attachment: fixed;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Menú de Navegación con Menús Desplegables --- */
+        nav {
+            background-color: rgba(14, 10, 15, 0.95);
+            border-bottom: 2px solid #3b2738;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: #e6d7df;
+            font-weight: bold;
+            font-size: 1.1rem;
+            letter-spacing: 1.5px;
+            font-family: "Times New Roman", serif;
+        }
+
+        .logo img {
+            height: 35px;
+            margin-right: 12px;
+            filter: drop-shadow(0 0 4px rgba(230, 215, 223, 0.3));
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn {
+            background-color: #1a1018;
+            color: #e6d7df;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.95rem;
+            font-family: "Georgia", "Times New Roman", serif;
+            border: 1px solid #4a2f43;
+            border-radius: 4px;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .dropbtn:hover {
+            background-color: #2a1826;
+            color: #f3e6ed;
+            border-color: #6b4461;
+            box-shadow: 0 0 8px rgba(107, 68, 97, 0.6);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            left: 0;
+            top: 100%;
+            background-color: #140e16;
+            min-width: 210px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9);
+            border: 1px solid #3b2636;
+            border-radius: 4px;
+            z-index: 1;
+            margin-top: 5px;
+        }
+
+        .dropdown-content a {
+            color: #b5a4b1;
+            padding: 10px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            border-bottom: 1px dashed #221420;
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #241421;
+            color: #f3e6ed;
+            padding-left: 20px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* --- Cabecera Principal --- */
+        header {
+            background: linear-gradient(180deg, #16101a 0%, #0b080d 100%);
+            border-bottom: 2px solid #2d1d29;
+            text-align: center;
+            padding: 5rem 1rem 3rem 1rem;
+        }
+
+        header h1 {
+            font-size: 2.4rem;
+            color: #f0e6ec;
+            margin-bottom: 0.5rem;
+            font-weight: normal;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.9);
+        }
+
+        header p {
+            color: #9c8a98;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        /* --- Contenedor Principal --- */
+        main {
+            max-width: 850px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* --- Secciones con Marcos Góticos Ornamentales --- */
+        .seccion {
+            background-color: rgba(20, 14, 22, 0.85);
+            border: 2px solid #3b2636;
+            border-radius: 4px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.7), 0 8px 25px rgba(0, 0, 0, 0.9);
+            position: relative;
+        }
+
+        .seccion::before {
+            content: "✦ ✧ ✦";
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #5c3f56;
+            font-size: 0.7rem;
+            letter-spacing: 8px;
+        }
+
+        h2 {
+            color: #e6d7df;
+            border-bottom: 1px solid #3b2636;
+            padding-bottom: 0.6rem;
+            margin-top: 0.5rem;
+            font-size: 1.4rem;
+            font-weight: normal;
+            letter-spacing: 0.5px;
+        }
+
+        p {
+            color: #c9bcc5;
+        }
+
+        strong {
+            color: #f2e6ee;
+        }
+
+        a {
+            color: #d1a3c1;
+        }
+
+        a:hover {
+            color: #f3e6ed;
+        }
+
+        /* --- Estilos para Imágenes --- */
+        .imagen-container {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .imagen-container img {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #3b2636;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+        }
+
+        .imagen-caption {
+            font-size: 0.85rem;
+            color: #9c8a98;
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        /* --- Estilo para la lista de fuentes --- */
+        .fuentes-lista {
+            font-size: 0.9rem;
+            padding-left: 1.5rem;
+        }
+
+        .fuentes-lista li {
+            margin-bottom: 0.8rem;
+            color: #b5a4b1;
+        }
+
+        /* --- Pie de Página --- */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background-color: #060407;
+            border-top: 1px solid #231621;
+            color: #7d6e79;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Menú de navegación principal -->
+    <nav>
+        <div class="nav-left">
+            <div class="logo">
+                <img src="Logopuebla.png" alt="Logo Puebla" onerror="this.onerror=null; this.src='imagenes/Logopuebla.png';">
+                Proyecto de ingeniería
+            </div>
+            <!-- Menú desplegable con las semanas -->
+            <div class="dropdown">
+                <button class="dropbtn">Navegación ▾</button>
+                <div class="dropdown-content">
+                    <a href="index.html">Inicio</a>
+                    <a href="semana1.html">Semana 1</a>
+                    <a href="semana2.html">Semana 2</a>
+                    <a href="semana3.html">Semana 3</a>
+                    <a href="semana4.html">Semana 4</a>
+                    <a href="semana5.html">Semana 5</a>
+                    <a href="semana6.html">Semana 6</a>
+                    <a href="semana7.html">Semana 7</a>
+                    <a href="semana8.html">Semana 8</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <!-- Menú desplegable con tus archivos reales -->
+            <div class="dropdown">
+                <button class="dropbtn">Descargas / Archivos ▾</button>
+                <div class="dropdown-content">
+                    <a href="Archivos/Kunai.STL" download>Kunai (.stl)</a>
+                    <a href="Archivos/Kunai.SLDPRT" download>Kunai (.sldprt)</a>
+                    <a href="Archivos/CAD1.SLDPRT" download>CAD 1 (.sldprt)</a>
+                    <a href="Archivos/CAD2.SLDPRT" download>CAD 2 (.sldprt)</a>
+                    <a href="Archivos/CAD3.SLDPRT" download>CAD 3 (.sldprt)</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cabecera principal -->
+    <header>
+        <h1>Semana 8: Aplicación Práctica, Proceso de Realización y Maquinado CNC</h1>
+        <p>Detalles técnicos de diseño digital, preparación de herramientas, calibración de ejes y ejecución física del tallado</p>
+    </header>
+
+    <main>
+        <!-- Sección Introducción -->
+        <section class="seccion">
+            <h2>Introducción y Proceso de Realización</h2>
+            <p>Durante la sesión de la semana 8 se consolidó la transición completa del diseño asistido por computadora hacia la manufactura sustractiva real utilizando una máquina router CNC. El proceso de realización abarcó la concepción vectorial del diseño conmemorativo (figura de galleta de jengibre), la generación de trayectorias, el montaje mecánico de la herramienta con boquilla (collet), la calibración mediante consola colgante y el desbaste físico sobre el material sintético[cite: 43, 44, 45, 46, 47, 48, 49].</p>
+        </section>
+
+        <!-- Sección 1: Diseño y Software -->
+        <section class="seccion">
+            <h2>1. Diseño Digital y Configuración del Software</h2>
+            <p><strong>¿Cómo se realizó?</strong> En esta etapa inicial se configuraron los parámetros vectoriales en la estación de trabajo, estableciendo las dimensiones y trayectorias del contorno y los relieves internos de la galleta[cite: 44, 48].</p>
+            
+            <div class="imagen-container">
+                <img src="uso_programa.jpg" alt="Uso del software CAD/CAM en computadora" onerror="this.onerror=null; this.src='imagenes/uso_programa.jpg';">
+                <div class="imagen-caption"><strong>Proceso de realización:</strong> Operación en la estación de diseño digital para definir las trayectorias de maquinado[cite: 44].</div>
+            </div>
+
+            <div class="imagen-container">
+                <img src="galletaCorte.jpg" alt="Simulación digital del diseño de la galleta" onerror="this.onerror=null; this.src='imagenes/galletaCorte.jpg';">
+                <div class="imagen-caption"><strong>Proceso de realización:</strong> Vista previa en el software CAM simulando el recorrido de corte antes de enviarlo a la máquina física[cite: 48].</div>
+            </div>
+        </section>
+
+        <!-- Sección 2: Herramienta y Montaje -->
+        <section class="seccion">
+            <h2>2. Selección y Montaje de la Herramienta de Corte</h2>
+            <p><strong>¿Cómo se realizó?</strong> Se seleccionó la fresa de carburo adecuada para el material y se insertó en el husillo utilizando una boquilla o collet con su respectiva tuerca roscada. Esto garantiza una sujeción firme, concéntrica y sin vibraciones durante la rotación a alta velocidad[cite: 49].</p>
+            
+            <div class="imagen-container">
+                <img src="BrocaCnc.jpg" alt="Montaje de la broca en el husillo de la CNC" onerror="this.onerror=null; this.src='imagenes/BrocaCnc.jpg';">
+                <div class="imagen-caption"><strong>Proceso de realización:</strong> Ajuste y apriete manual de la herramienta de corte en el cabezal del husillo[cite: 49].</div>
+            </div>
+        </section>
+
+        <!-- Sección 3: Configuración y Control Manual -->
+        <section class="seccion">
+            <h2>3. Calibración y Control Manual de Ejes (Pendant)</h2>
+            <p><strong>¿Cómo se realizó?</strong> Mediante el control colgante (pendant) y la pantalla de la máquina, el operador desplazó manualmente los ejes X, Y y Z para ubicar el origen o "cero pieza" exactamente sobre la esquina y superficie superior del material espumoso, asegurando la profundidad de corte correcta[cite: 45, 46].</p>
+            
+            <div class="imagen-container">
+                <img src="Usocnc.jpg" alt="Uso de la consola de control manual CNC" onerror="this.onerror=null; this.src='imagenes/Usocnc.jpg';">
+                <div class="imagen-caption"><strong>Proceso de realización:</strong> Manipulación de la consola NK10S para el posicionamiento y validación de coordenadas en los ejes[cite: 45].</div>
+            </div>
+
+            <div class="imagen-container">
+                <img src="PreparadoCnc.jpg" alt="Preparación física y posicionamiento del cabezal CNC" onerror="this.onerror=null; this.src='imagenes/PreparadoCnc.jpg';">
+                <div class="imagen-caption"><strong>Proceso de realización:</strong> Verificación física del punto de contacto de la broca justo sobre la placa de material[cite: 46].</div>
+            </div>
+        </section>
+
+        <!-- Sección 4: Ejecución y Resultado -->
+        <section class="seccion">
+            <h2>4. Ejecución del Maquinado y Resultado Final</h2>
+            <p><strong>¿Cómo se realizó?</strong> Una vez validados los ceros y cargado el código de instrucciones, se puso en marcha el ciclo automático. El pórtico y los rieles de la máquina guiaron el husillo a lo largo de las trayectorias programadas para realizar el grabado y contorneado del diseño[cite: 43, 47].</p>
+            
+            <div class="imagen-container">
+                <img src="CncMaquinaria.jpg" alt="Estructura y desplazamiento del eje de la máquina CNC" onerror="this.onerror=null; this.src='imagenes/CncMaquinaria.jpg';">
+                <div class="imagen-caption"><strong>Proceso de realización:</strong> Desplazamiento lineal a lo largo de los guías y bandas mecánicas durante el mecanizado[cite: 47].</div>
+            </div>
+
+            <div class="imagen-container">
+                <img src="GalletaCorteCnc.jpg" alt="Pieza final terminada sobre el material" onerror="this.onerror=null; this.src='imagenes/GalletaCorteCnc.jpg';">
+                <div class="imagen-caption"><strong>Proceso de realización:</strong> Resultado final obtenido tras el fresado de la figura de galleta sobre el sustrato[cite: 43].</div>
+            </div>
+        </section>
+
+        <!-- Sección Fuentes de Información -->
+        <section class="seccion">
+            <h2>Fuentes de Información y Referencias CNC</h2>
+            <p>Los fundamentos teóricos y metodológicos de esta práctica están respaldados por la siguiente bibliografía especializada:</p>
+            <ul class="fuentes-lista">
+                <li><strong>Operación y Configuración CNC:</strong> Smid, P. (2008). <em>CNC Programming Handbook</em>. Industrial Press. (Sistemas de sujeción por collets, definición de ceros de pieza y parámetros de desplazamiento).</li>
+                <li><strong>Procesos de Manufactura Computarizada:</strong> Groover, M. P. (2020). <em>Fundamentos de manufactura moderna: materiales, procesos y sistemas</em>. Wiley / Cengage Learning. (Tecnologías de control numérico, guías de ejes y maquinado sustractivo).</li>
+            </ul>
+        </section>
+
+        <!-- Sección Conclusión -->
+        <section class="seccion">
+            <h2>Conclusión de la Sesión</h2>
+            <p>La realización práctica de la semana 8 permitió integrar con éxito la teoría de control numérico con la operación real de una fresadora CNC, validando la importancia de cada paso desde el diseño digital hasta el control manual y la obtención precisa de la pieza física[cite: 43, 44, 45, 46, 47, 48, 49].</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Bitácora de Ingeniería Mecatrónica | Proyecto Académico IBERO Puebla</p>
+    </footer>
+</body>
+</html>
