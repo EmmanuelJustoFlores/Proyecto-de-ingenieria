@@ -18,12 +18,133 @@
             scroll-behavior: smooth;
         }
 
+        /* --- Barra de Navegación --- */
+        nav {
+            background-color: rgba(14, 10, 15, 0.96);
+            border-bottom: 2px solid #3b2738;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.9rem 1.8rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.85);
+            box-sizing: border-box;
+        }
+
+        .nav-left {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+            min-width: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem 0.9rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: #d1c7d6;
+            text-decoration: none;
+            font-size: 0.92rem;
+            padding: 0.25rem 0.4rem;
+            border-radius: 3px;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.activo {
+            color: #f3e6ed;
+            background-color: rgba(107, 68, 97, 0.25);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn {
+            background-color: #1a1018;
+            color: #e6d7df;
+            padding: 0.55rem 1.05rem;
+            font-size: 0.92rem;
+            font-family: "Georgia", "Times New Roman", serif;
+            border: 1px solid #4a2f43;
+            border-radius: 4px;
+            cursor: pointer;
+            letter-spacing: 0.4px;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            white-space: nowrap;
+        }
+
+        .dropbtn:hover {
+            background-color: #2a1826;
+            color: #f3e6ed;
+            border-color: #6b4461;
+            box-shadow: 0 0 8px rgba(107, 68, 97, 0.6);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background-color: #140e16;
+            min-width: 220px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9);
+            border: 1px solid #3b2636;
+            border-radius: 4px;
+            z-index: 1001;
+            margin-top: 6px;
+        }
+
+        .dropdown-content a {
+            color: #b5a4b1;
+            padding: 10px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            border-bottom: 1px dashed #221420;
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #241421;
+            color: #f3e6ed;
+            padding-left: 20px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
         /* --- Cabecera Principal --- */
         header {
             background: linear-gradient(180deg, #16101a 0%, #0b080d 100%);
             border-bottom: 2px solid #2d1d29;
             text-align: center;
-            padding: 5rem 1rem 3rem 1rem;
+            padding: 4.5rem 1rem 3rem 1rem;
         }
 
         header h1 {
@@ -113,6 +234,24 @@
             font-style: italic;
         }
 
+        .btn-descarga {
+            display: inline-block;
+            margin-top: 0.75rem;
+            padding: 0.65rem 1.2rem;
+            background-color: #241421;
+            color: #f3e6ed;
+            border: 1px solid #6b4461;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+        }
+
+        .btn-descarga:hover {
+            background-color: #361d31;
+            box-shadow: 0 0 10px rgba(107, 68, 97, 0.5);
+        }
+
         /* --- Estilos para Imágenes --- */
         .imagen-container {
             text-align: center;
@@ -157,14 +296,29 @@
     </style>
 </head>
 <body>
-    <!-- Cabecera principal -->
-    <header>
-        <h1>Proyecto: Escaneo 3D y Fabricación de Catapulta</h1>
-        <p>Digitalización con CrealityScan 4.3.4, preparación en Bambu Studio y manufactura aditiva funcional</p>
-    </header>
-        <div class="dropdown">
-            <button class="dropbtn">Navegación ▾</button>
-            <div class="dropdown-content">
+    <!-- Barra de navegación -->
+    <nav aria-label="Navegación principal">
+        <div class="nav-left">
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="semana1.html">Semana 1</a></li>
+                <li><a href="semana2.html">Semana 2</a></li>
+                <li><a href="semana3.html">Semana 3</a></li>
+                <li><a href="semana4.html">Semana 4</a></li>
+                <li><a href="semana5.html">Semana 5</a></li>
+                <li><a href="semana6.html">Semana 6</a></li>
+                <li><a href="semana7.html">Semana 7</a></li>
+                <li><a href="semana8.html">Semana 8</a></li>
+                <li><a href="semana9.html">Semana 9</a></li>
+                <li><a href="semana10.html">Semana 10</a></li>
+                <li><a href="proyecto.html" class="activo">Proyecto</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-right">
+            <div class="dropdown">
+                <button type="button" class="dropbtn">Navegación ▾</button>
+                <div class="dropdown-content">
                     <a href="index.html">Inicio</a>
                     <a href="semana1.html">Semana 1</a>
                     <a href="semana2.html">Semana 2</a>
@@ -176,10 +330,19 @@
                     <a href="semana8.html">Semana 8</a>
                     <a href="semana9.html">Semana 9</a>
                     <a href="semana10.html">Semana 10</a>
-                    <a href="proyecto.html">Proyecto</a>
+                    <a href="proyecto.html">Proyecto (Semanas 11 y 12)</a>
+                    <a href="Archivos/Catapulta.zip" download>Descargar Catapulta (.zip)</a>
+                </div>
             </div>
         </div>
     </nav>
+
+    <!-- Cabecera principal -->
+    <header>
+        <h1>Proyecto: Escaneo 3D y Fabricación de Catapulta</h1>
+        <p>Digitalización con CrealityScan 4.3.4, preparación en Bambu Studio y manufactura aditiva funcional</p>
+    </header>
+
     <main>
         <!-- PARTE 1 (SEMANA 11): ESCANEO 3D Y PROCESAMIENTO DE MALLA -->
         <section class="seccion">
@@ -266,6 +429,10 @@
                 <img src="imagenes/catapulta-brazos-cuchara-fallos.jpg" alt="Brazos con cuchara y piezas afectadas en pruebas de catapulta" onerror="this.onerror=null; this.src='catapulta-brazos-cuchara-fallos.jpg';">
                 <div class="imagen-caption">Brazos de catapulta, cuchara y componentes revisados tras las fracturas durante el armado y pruebas.</div>
             </div>
+
+            <h3>4.3 Archivos CAD y STL de la Catapulta</h3>
+            <p>El paquete comprimido incluye los archivos nativos de SolidWorks (<code>Catapulta/Solid/</code>) y las mallas exportadas en STL (<code>Catapulta/STL/</code>) de <code>Cuchara</code> y <code>Pieza1</code> a <code>Pieza11</code>.</p>
+            <a class="btn-descarga" href="Archivos/Catapulta.zip" download>Descargar Catapulta.zip</a>
         </section>
 
         <!-- REFERENCIAS -->
