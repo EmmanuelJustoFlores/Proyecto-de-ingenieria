@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 9 - Bitácora Mecatrónica</title>
+    <style>
+        /* --- Estilo Gótico / Grimorio Oscuro --- */
+        body {
+            background-color: #0b080d;
+            color: #d1c7d6;
+            font-family: "Georgia", "Times New Roman", serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            background-image: radial-gradient(circle at 50% 30%, #17101a 0%, #0b080d 80%);
+            background-attachment: fixed;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Menú de Navegación con Menús Desplegables --- */
+        nav {
+            background-color: rgba(14, 10, 15, 0.95);
+            border-bottom: 2px solid #3b2738;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: #e6d7df;
+            font-weight: bold;
+            font-size: 1.1rem;
+            letter-spacing: 1.5px;
+            font-family: "Times New Roman", serif;
+        }
+
+        .logo img {
+            height: 35px;
+            margin-right: 12px;
+            filter: drop-shadow(0 0 4px rgba(230, 215, 223, 0.3));
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn {
+            background-color: #1a1018;
+            color: #e6d7df;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.95rem;
+            font-family: "Georgia", "Times New Roman", serif;
+            border: 1px solid #4a2f43;
+            border-radius: 4px;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .dropbtn:hover {
+            background-color: #2a1826;
+            color: #f3e6ed;
+            border-color: #6b4461;
+            box-shadow: 0 0 8px rgba(107, 68, 97, 0.6);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            left: 0;
+            top: 100%;
+            background-color: #140e16;
+            min-width: 210px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9);
+            border: 1px solid #3b2636;
+            border-radius: 4px;
+            z-index: 1;
+            margin-top: 5px;
+        }
+
+        .dropdown-content a {
+            color: #b5a4b1;
+            padding: 10px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            border-bottom: 1px dashed #221420;
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #241421;
+            color: #f3e6ed;
+            padding-left: 20px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* --- Cabecera Principal --- */
+        header {
+            background: linear-gradient(180deg, #16101a 0%, #0b080d 100%);
+            border-bottom: 2px solid #2d1d29;
+            text-align: center;
+            padding: 5rem 1rem 3rem 1rem;
+        }
+
+        header h1 {
+            font-size: 2.4rem;
+            color: #f0e6ec;
+            margin-bottom: 0.5rem;
+            font-weight: normal;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.9);
+        }
+
+        header p {
+            color: #9c8a98;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        /* --- Contenedor Principal --- */
+        main {
+            max-width: 850px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* --- Secciones con Marcos Góticos Ornamentales --- */
+        .seccion {
+            background-color: rgba(20, 14, 22, 0.85);
+            border: 2px solid #3b2636;
+            border-radius: 4px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.7), 0 8px 25px rgba(0, 0, 0, 0.9);
+            position: relative;
+        }
+
+        .seccion::before {
+            content: "✦ ✧ ✦";
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #5c3f56;
+            font-size: 0.7rem;
+            letter-spacing: 8px;
+        }
+
+        h2 {
+            color: #e6d7df;
+            border-bottom: 1px solid #3b2636;
+            padding-bottom: 0.6rem;
+            margin-top: 0.5rem;
+            font-size: 1.4rem;
+            font-weight: normal;
+            letter-spacing: 0.5px;
+        }
+
+        p {
+            color: #c9bcc5;
+        }
+
+        strong {
+            color: #f2e6ee;
+        }
+
+        a {
+            color: #d1a3c1;
+        }
+
+        a:hover {
+            color: #f3e6ed;
+        }
+
+        /* --- Estilos para Imágenes --- */
+        .imagen-container {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .imagen-container img {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #3b2636;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+        }
+
+        .imagen-caption {
+            font-size: 0.85rem;
+            color: #9c8a98;
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        /* --- Estilo para la lista de fuentes --- */
+        .fuentes-lista {
+            font-size: 0.9rem;
+            padding-left: 1.5rem;
+        }
+
+        .fuentes-lista li {
+            margin-bottom: 0.8rem;
+            color: #b5a4b1;
+        }
+
+        /* --- Pie de Página --- */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background-color: #060407;
+            border-top: 1px solid #231621;
+            color: #7d6e79;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Menú de navegación principal -->
+    <nav>
+        <div class="nav-left">
+            <div class="logo">
+                <img src="Logopuebla.png" alt="Logo Puebla" onerror="this.onerror=null; this.src='imagenes/Logopuebla.png';">
+                Proyecto de ingeniería
+            </div>
+            <!-- Menú desplegable con las semanas -->
+            <div class="dropdown">
+                <button class="dropbtn">Navegación ▾</button>
+                <div class="dropdown-content">
+                    <a href="index.html">Inicio</a>
+                    <a href="semana1.html">Semana 1</a>
+                    <a href="semana2.html">Semana 2</a>
+                    <a href="semana3.html">Semana 3</a>
+                    <a href="semana4.html">Semana 4</a>
+                    <a href="semana5.html">Semana 5</a>
+                    <a href="semana6.html">Semana 6</a>
+                    <a href="semana7.html">Semana 7</a>
+                    <a href="semana8.html">Semana 8</a>
+                    <a href="semana9.html">Semana 9</a>
+                    <a href="semana10.html">Semana 10</a>
+                    <a href="proyecto.html">Proyecto</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <!-- Menú desplegable con archivos -->
+            <div class="dropdown">
+                <button class="dropbtn">Descargas / Archivos ▾</button>
+                <div class="dropdown-content">
+                    <a href="Archivos/Kunai.STL" download>Kunai (.stl)</a>
+                    <a href="Archivos/Kunai.SLDPRT" download>Kunai (.sldprt)</a>
+                    <a href="Archivos/CAD1.SLDPRT" download>CAD 1 (.sldprt)</a>
+                    <a href="Archivos/CAD2.SLDPRT" download>CAD 2 (.sldprt)</a>
+                    <a href="Archivos/CAD3.SLDPRT" download>CAD 3 (.sldprt)</a>
+                    <a href="Archivos/pieza.gcode" download>Código G-code (.gcode)</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cabecera principal -->
+    <header>
+        <h1>Semana 9: Moldeo y Fundición (Molding and Casting)</h1>
+        <p>Preparación de moldes, mezcla de compuestos y vaciado de materiales en laboratorio</p>
+    </header

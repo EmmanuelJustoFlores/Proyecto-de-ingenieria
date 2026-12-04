@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto - Bitácora Mecatrónica</title>
+    <style>
+        /* --- Estilo Gótico / Grimorio Oscuro --- */
+        body {
+            background-color: #0b080d;
+            color: #d1c7d6;
+            font-family: "Georgia", "Times New Roman", serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            background-image: radial-gradient(circle at 50% 30%, #17101a 0%, #0b080d 80%);
+            background-attachment: fixed;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Cabecera Principal --- */
+        header {
+            background: linear-gradient(180deg, #16101a 0%, #0b080d 100%);
+            border-bottom: 2px solid #2d1d29;
+            text-align: center;
+            padding: 5rem 1rem 3rem 1rem;
+        }
+
+        header h1 {
+            font-size: 2.4rem;
+            color: #f0e6ec;
+            margin-bottom: 0.5rem;
+            font-weight: normal;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.9);
+        }
+
+        header p {
+            color: #9c8a98;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        /* --- Contenedor Principal --- */
+        main {
+            max-width: 850px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* --- Secciones con Marcos Góticos Ornamentales --- */
+        .seccion {
+            background-color: rgba(20, 14, 22, 0.85);
+            border: 2px solid #3b2636;
+            border-radius: 4px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.7), 0 8px 25px rgba(0, 0, 0, 0.9);
+            position: relative;
+        }
+
+        .seccion::before {
+            content: "✦ ✧ ✦";
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #5c3f56;
+            font-size: 0.7rem;
+            letter-spacing: 8px;
+        }
+
+        h2 {
+            color: #e6d7df;
+            border-bottom: 1px solid #3b2636;
+            padding-bottom: 0.6rem;
+            margin-top: 0.5rem;
+            font-size: 1.4rem;
+            font-weight: normal;
+            letter-spacing: 0.5px;
+        }
+
+        h3 {
+            color: #e2c9d8;
+            font-size: 1.12rem;
+            font-weight: normal;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: #c9bcc5;
+        }
+
+        strong {
+            color: #f2e6ee;
+        }
+
+        a {
+            color: #d1a3c1;
+        }
+
+        a:hover {
+            color: #f3e6ed;
+        }
+
+        blockquote {
+            border-left: 3px solid #6b4461;
+            background-color: rgba(32, 20, 32, 0.7);
+            padding: 1rem 1.4rem;
+            margin: 1.5rem 0;
+            color: #dfd2dc;
+            font-style: italic;
+        }
+
+        /* --- Estilos para Imágenes --- */
+        .imagen-container {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .imagen-container img {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #3b2636;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+        }
+
+        .imagen-caption {
+            font-size: 0.85rem;
+            color: #9c8a98;
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        /* --- Estilo para la lista de fuentes --- */
+        .fuentes-lista {
+            font-size: 0.9rem;
+            padding-left: 1.5rem;
+        }
+
+        .fuentes-lista li {
+            margin-bottom: 0.8rem;
+            color: #b5a4b1;
+        }
+
+        /* --- Pie de Página --- */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background-color: #060407;
+            border-top: 1px solid #231621;
+            color: #7d6e79;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabecera principal -->
+    <header>
+        <h1>Proyecto: Escaneo 3D y Fabricación de Catapulta</h1>
+        <p>Digitalización con CrealityScan 4.3.4, preparación en Bambu Studio y manufactura aditiva funcional</p>
+    </header>
+
+    <main>
+        <!-- PARTE 1 (SEMANA 11): ESCANEO 3D Y PROCESAMIENTO DE MALLA -->
+        <section class="seccion">
+            <h2>1. Escaneo 3D y Nube de Puntos (CrealityScan 4.3.4)</h2>
+            <p>Se realizó la captura tridimensional en <strong>CrealityScan 4.3.4</strong> bajo el modo de medición rápida en el proyecto <code>Scan_1</code>, registrando <strong>4,989 marcos</strong> y <strong>184,974 puntos</strong> en la etapa <code>Crudo</code>, con superposición visible entre la geometría azul y zonas naranjas.</p>
+            <p><strong>Flujo de procesamiento en el software:</strong></p>
+            <ul>
+                <li>Captura inicial de marcos y nube de puntos (Crudo)</li>
+                <li>Alineación y fusión de datos escaneados (Alineación / Fusionado)</li>
+                <li>Generación de superficie triangular continua (Malla)</li>
+                <li>Preparación y exportación del modelo para impresión 3D</li>
+            </ul>
+
+            <div class="imagen-container">
+                <img src="imagenes/semana11-crealityscan-crudo-malla.jpg" alt="CrealityScan 4.3.4 en estado crudo con 4,989 marcos y 184,974 puntos" onerror="this.onerror=null; this.src='semana11-crealityscan-crudo-malla.jpg';">
+                <div class="imagen-caption">Vista de CrealityScan 4.3.4 en Scan_1 (Crudo) con 4,989 marcos y 184,974 puntos.</div>
+            </div>
+
+            <div class="imagen-container">
+                <img src="imagenes/semana11-crealityscan-alineacion-puntos.jpg" alt="Inspección del escaneo en CrealityScan 4.3.4" onerror="this.onerror=null; this.src='semana11-crealityscan-alineacion-puntos.jpg';">
+                <div class="imagen-caption">Revisión de la captura de 4,989 marcos y 184,974 puntos previa a la malla final.</div>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <h2>2. Reconstrucción de Malla y Preparación en Bambu Studio</h2>
+            <p>Al consolidar la etapa de <strong>Malla</strong> en CrealityScan 4.3.4, la geometría quedó compuesta por <strong>343,860 triángulos</strong>. Posteriormente, el modelo <code>Emma_LISTO.stl</code> se montó sobre un pedestal cilíndrico acanalado en la <strong>Placa 1</strong> dentro de <strong>Bambu Studio</strong> para su preparación en <strong>Bambu Lab A1</strong> (boquilla de 0.4 mm, flujo Estándar, placa PEI texturizada, secuencia Por capa y filamento Generic PLA en la fila 1).</p>
+
+            <div class="imagen-container">
+                <img src="imagenes/semana11-crealityscan-malla-final.jpg" alt="Malla final de 343,860 triángulos en CrealityScan 4.3.4" onerror="this.onerror=null; this.src='semana11-crealityscan-malla-final.jpg';">
+                <div class="imagen-caption">Malla final de 343,860 triángulos en vista frontal dentro de CrealityScan 4.3.4.</div>
+            </div>
+
+            <div class="imagen-container">
+                <img src="imagenes/semana11-bambu-studio-emma-base.jpg" alt="Emma_LISTO.stl sobre pedestal en Bambu Studio" onerror="this.onerror=null; this.src='semana11-bambu-studio-emma-base.jpg';">
+                <div class="imagen-caption">Modelo Emma_LISTO.stl montado sobre pedestal en la Placa 1 dentro de Bambu Studio.</div>
+            </div>
+        </section>
+
+        <!-- PARTE 2 (SEMANA 12): CATAPULTA -->
+        <section class="seccion">
+            <h2>3. Diseño CAD en SolidWorks y Escalamiento en Bambu Studio</h2>
+            <h3>3.1 Modelo de Referencia y Modelado en SolidWorks</h3>
+            <p>A partir de un modelo de referencia en línea, se modelaron los componentes de forma independiente en <strong>SolidWorks</strong> cuidando las tolerancias de unión entre estructura y partes móviles, exportando cada pieza en formato <code>.STL</code>.</p>
+
+            <h3>3.2 Escalamiento, Simetría y Tandas de Impresión</h3>
+            <ul>
+                <li><strong>Ajuste de escala:</strong> Tras una prueba inicial con dimensiones originales demasiado reducidas para el alcance deseado, <strong>dos piezas/conjuntos</strong> se escalaron al <strong>135%</strong> y <strong>una pieza/conjunto</strong> al <strong>110%</strong> en Bambu Studio.</li>
+                <li><strong>Simetría (Mirror) y tandas:</strong> Se aplicó espejeado directo (<em>Mirror</em>) en Bambu Studio para evitar duplicar archivos simétricos y se organizaron distintas tandas y colores de filamento (<em>Generic PLA</em>, boquilla 0.4 mm, placa PEI texturizada) para componentes como <code>Throwing Arm V2</code>, <code>Stopper</code> y <code>Connection Arm</code>.</li>
+            </ul>
+
+            <div class="imagen-container">
+                <img src="imagenes/catapulta-bambu-studio-mechanism.jpg" alt="Preparación del mecanismo de catapulta en Bambu Studio" onerror="this.onerror=null; this.src='catapulta-bambu-studio-mechanism.jpg';">
+                <div class="imagen-caption">Distribución de Throwing Arm V2, Stopper y Connection Arm en Placa 1 (Mechanism) dentro de Bambu Studio.</div>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <h2>4. Manufactura Aditiva, Fallas Detectadas y Mejoras</h2>
+            <h3>4.1 Impresión FDM por Tandas</h3>
+            <p>Las piezas se fabricaron por impresión FDM en equipos <strong>Bambu Lab</strong> sobre placa PEI texturizada, separando los subensambles estructurales y móviles.</p>
+
+            <div class="imagen-container">
+                <img src="imagenes/catapulta-impresion-cama-bambu.jpg" alt="Impresión de piezas de catapulta sobre cama PEI" onerror="this.onerror=null; this.src='catapulta-impresion-cama-bambu.jpg';">
+                <div class="imagen-caption">Tanda de impresión en curso sobre cama PEI texturizada en equipo Bambu Lab.</div>
+            </div>
+
+            <div class="imagen-container">
+                <img src="imagenes/catapulta-piezas-estructura-color.jpg" alt="Componentes impresos de estructura y mecanismo" onerror="this.onerror=null; this.src='catapulta-piezas-estructura-color.jpg';">
+                <div class="imagen-caption">Piezas impresas en distintos colores correspondientes a la estructura y al mecanismo.</div>
+            </div>
+
+            <h3>4.2 Fallas de Filamento, Fracturas y Refuerzo de Paredes</h3>
+            <ul>
+                <li><strong>Falla de detección de filamento:</strong> En una tanda la impresora dejó de reconocer el filamento a mitad del proceso y detuvo la extrusión, dejando piezas incompletas que se reimprimieron tras revisar la alimentación.</li>
+                <li><strong>Fracturas en ensamble y operación:</strong> Se fracturó una pieza por exceso de fuerza en el armado a presión; además, al romperse el <strong>tope</strong> durante el accionamiento, el brazo lanzador (cuchara) impactó contra la estructura, fracturando <strong>dos soportes</strong>, <strong>dos brazos de catapulta</strong> y el soporte del tope.</li>
+            </ul>
+
+            <blockquote>
+                <strong>Corrección Aplicada:</strong> Se incrementó el <strong>número de paredes (perímetros)</strong> en Bambu Studio sobre el tope y las piezas críticas para aumentar su resistencia a impactos y esfuerzos, reponiendo las piezas afectadas mediante simetría directa en el laminador.
+            </blockquote>
+
+            <div class="imagen-container">
+                <img src="imagenes/catapulta-brazos-cuchara-fallos.jpg" alt="Brazos con cuchara y piezas afectadas en pruebas de catapulta" onerror="this.onerror=null; this.src='catapulta-brazos-cuchara-fallos.jpg';">
+                <div class="imagen-caption">Brazos de catapulta, cuchara y componentes revisados tras las fracturas durante el armado y pruebas.</div>
+            </div>
+        </section>
+
+        <!-- REFERENCIAS -->
+        <section class="seccion">
+            <h2>5. Referencias del Proyecto</h2>
+            <ul class="fuentes-lista">
+                <li><strong>Bitácora de Escáner 3D:</strong> <a href="https://andyy-py.github.io/Proyecto-inge/Bitacora/Escaner/" target="_blank">https://andyy-py.github.io/Proyecto-inge/Bitacora/Escaner/</a></li>
+                <li><strong>Bitácora de Catapulta:</strong> <a href="https://andyy-py.github.io/Proyecto-inge/Bitacora/Catapulta/" target="_blank">https://andyy-py.github.io/Proyecto-inge/Bitacora/Catapulta/</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 - Bitácora de Ingeniería Mecatrónica | Proyecto Académico IBERO Puebla</p>
+    </footer>
+</body>
+</html>
